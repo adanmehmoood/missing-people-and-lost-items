@@ -1,0 +1,2 @@
+import { previewPortrait } from '@/lib/preview-portraits';import type { Case } from '@/lib/data';
+export function CasePortrait({item}:{item:Case}){if(item.photo_path)return <img className="approved-photo" src={`/api/photos/${item.id}`} alt={item.title}/>;const portrait=previewPortrait(item);if(!portrait)return null;return <div className="portrait-layer" role="img" aria-label={`AI-generated illustrative portrait for the ${item.title} preview profile; not a real missing person`} style={{backgroundImage:`url('${portrait.src}')`,backgroundPosition:portrait.position}}/>;}

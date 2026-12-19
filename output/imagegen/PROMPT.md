@@ -1,0 +1,10 @@
+# FindBack illustrative portrait atlas
+
+- Tool: built-in imagegen; no CLI fallback.
+- Saved project asset: `public/images/portraits/preview-atlas-v1.png`.
+- Intended use: 16 equal cells, displayed individually as portraits on explicitly identified preview profiles. Never use these as real missing-person evidence. Actual case photos use the moderated upload route.
+- Source output retained in the Codex generated-images directory.
+
+## Generation prompt
+
+Use case: photorealistic-natural. Asset type: ONE single portrait atlas image for a website's explicitly labeled preview data, not real missing people. Create a perfectly regular 4 by 4 grid (16 equal square cells) of 16 distinct, entirely invented Pakistani/South Asian people, natural believable passport-style head-and-shoulders portraits. Every cell must fill exactly one quarter of the full image width and height, with NO gutters, NO margins, NO decorative frames, NO text, NO names, NO missing labels, NO numbers, NO watermarks. All portraits have softly lit neutral dark grey studio backgrounds and centered heads at the same scale; full face visible with a little space above hair, modest everyday clothing. Natural facial texture and calm neutral expressions. Not based on celebrities or any real person. Read left-to-right top-to-bottom: 1 man about 34 short black hair light beard, 2 girl about 12 in ordinary modest clothing, 3 man about 27 short hair, 4 woman about 24 dark hair, 5 man about 41 moustache, 6 woman about 22 wearing a simple headscarf, 7 man about 36 beard, 8 woman about 29, 9 man about 19, 10 woman about 31 wearing a headscarf, 11 man about 48 salt-and-pepper beard, 12 woman about 26 dark hair, 13 man about 33 moustache, 14 woman about 28 simple headscarf, 15 man about 44, 16 woman about 40. The second portrait is a child; all others are adults. Balanced photographic lighting, muted realistic colors, consistent camera perspective. This atlas will be displayed one cell at a time in prototype cards. Highest priority: exact 4x4 equal grid geometry and centered individual faces. Square overall image.

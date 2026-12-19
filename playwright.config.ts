@@ -1,0 +1,3 @@
+import { defineConfig,devices } from '@playwright/test';
+const externalURL=process.env.FINDBACK_TEST_URL;
+export default defineConfig({testDir:'./tests/browser',fullyParallel:false,workers:1,reporter:'list',use:{baseURL:externalURL||'http://127.0.0.1:3100',launchOptions:{executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'},screenshot:'only-on-failure'},projects:[{name:'desktop',use:{...devices['Desktop Chrome']}},{name:'mobile',use:{...devices['iPhone 13'],defaultBrowserType:'chromium'}}],webServer:externalURL?undefined:{command:'npm run dev -- --port 3100',url:'http://127.0.0.1:3100',timeout:120000,reuseExistingServer:false,env:{NEXT_PUBLIC_DEMO_MODE:'true',NEXT_TELEMETRY_DISABLED:'1'}}});
