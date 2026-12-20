@@ -28,10 +28,14 @@ Black/white/grey with restrained red accents. Missing-person-first public pages 
 
 ## Still required
 
-- Actual founder emails and accounts, followed by protected owner-role bootstrap. No owners were promoted by this task.
+- Five owner accounts are now active in hosted Supabase; remaining provider and full multi-account workflow checks are described in docs/DEPLOYMENT-STATUS.md.
 - Hosted multi-account testing of real signup, case submission, staff review, storage, private threads and handover. Mocked browser sessions and embedded PostgreSQL do not replace this.
 - Server-only invitation/photo credentials, CAPTCHA for anonymous removal, optional mail provider, scheduled maintenance, backups and monitoring.
 - Real organization agreements and physical collection operations. No partner centers or recoveries have been invented.
-- Complete Urdu translation, source rechecks, remaining academic SRS/diagrams/screenshots/test documentation and production-readiness work.
+- Complete Urdu translation, source rechecks, instructor metadata, final academic review and production-readiness work.
 
-Deployment remains paused. Never rerun SETUP.sql or the already-applied UPGRADE_EXISTING.sql against the current project. Add future changes as new migrations.
+The application is deployed on Vercel; see docs/DEPLOYMENT-STATUS.md. Never rerun SETUP.sql or the already-applied UPGRADE_EXISTING.sql against the current project. Add future changes as new migrations.
+
+## PBL documentation package
+
+The docs/pbl package now includes the ten-section English SRS, 32 FRs, 12 NFRs, use-case descriptions, 19 detailed database test cases, traceability, 22 actual preview screenshots, a 12-slide HTML presentation and demo/viva guides. Additional editable architecture, ER, navigation and reconstructed wireframe diagrams are in docs/design. The recorded final suite has 23 database/logic passes and 48 browser passes, with 8 provider-session checks skipped in the local arbitrary-credentials runtime. Instructor name/username, hosted integration and migrations 009/010 remain unconfirmed. Wireframes are honestly labelled reconstructed after implementation.

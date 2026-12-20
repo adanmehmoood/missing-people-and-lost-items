@@ -1,0 +1,34 @@
+<mxfile host="app.diagrams.net"><diagram id="er-core" name="er-core"><mxGraphModel grid="1" page="1" pageWidth="1400" pageHeight="1150"><root><mxCell id="0"/><mxCell id="1" parent="0"/><mxCell id="title" value="FindBack Core Entity Relationship Diagram" style="text;html=0;fontSize=25;fontStyle=1;align=left;" vertex="1" parent="1"><mxGeometry x="35" y="25" width="1250" height="50" as="geometry"/></mxCell><mxCell id="edge0" value="1 : 0..1" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=none;labelBackgroundColor=#ffffff;fontSize=11;" edge="1" parent="1" source="users" target="profiles"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="edge1" value="1 : 0..1" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=none;labelBackgroundColor=#ffffff;fontSize=11;" edge="1" parent="1" source="users" target="roles"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="edge2" value="owns: 1 : 0..*" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=none;labelBackgroundColor=#ffffff;fontSize=11;" edge="1" parent="1" source="users" target="cases"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="edge3" value="staff identity → assignment" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=none;labelBackgroundColor=#ffffff;fontSize=11;" edge="1" parent="1" source="roles" target="cases"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="edge4" value="1 : 0..1" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=none;labelBackgroundColor=#ffffff;fontSize=11;" edge="1" parent="1" source="cases" target="private"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="edge5" value="1 : 0..*" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=none;labelBackgroundColor=#ffffff;fontSize=11;" edge="1" parent="1" source="cases" target="requests"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="edge6" value="1 : 0..*" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=none;labelBackgroundColor=#ffffff;fontSize=11;" edge="1" parent="1" source="cases" target="messages"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="edge7" value="1 : 0..*" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=none;labelBackgroundColor=#ffffff;fontSize=11;" edge="1" parent="1" source="cases" target="updates"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="edge8" value="1 : 0..*" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=none;labelBackgroundColor=#ffffff;fontSize=11;" edge="1" parent="1" source="requests" target="threads"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="users" value="auth.users
+
+PK id
+email; email_confirmed_at" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="50" y="130" width="350" height="130" as="geometry"/></mxCell><mxCell id="roles" value="staff_roles
+
+PK/FK user_id → auth.users
+role; active" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="1000" y="130" width="350" height="130" as="geometry"/></mxCell><mxCell id="profiles" value="profiles
+
+PK/FK id → auth.users
+display_name; email_updates" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="525" y="130" width="350" height="130" as="geometry"/></mxCell><mxCell id="cases" value="cases
+
+PK id; UNIQUE reference
+FK owner_id / assigned_to → users
+kind; status; city; retention_hold" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="525" y="410" width="350" height="155" as="geometry"/></mxCell><mxCell id="private" value="case_private
+
+PK/FK case_id → cases
+relationship; details" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="50" y="430" width="350" height="130" as="geometry"/></mxCell><mxCell id="requests" value="requests
+
+PK id; FK case_id → cases
+FK author_id / reviewed_by → users
+kind; status; two confirmations" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="1000" y="410" width="350" height="155" as="geometry"/></mxCell><mxCell id="messages" value="case_messages
+
+PK id; FK case_id → cases
+FK sender_id → users; body" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="50" y="750" width="350" height="130" as="geometry"/></mxCell><mxCell id="updates" value="case_updates
+
+PK id; FK case_id → cases
+FK created_by → users; kind; body" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="525" y="750" width="350" height="130" as="geometry"/></mxCell><mxCell id="threads" value="request_messages
+
+PK id; FK request_id → requests
+FK sender_id → users; body" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="1000" y="750" width="350" height="130" as="geometry"/></mxCell><mxCell id="notes" value="Cardinality and privacy
+
+Each FK child row references one parent
+A parent may have zero or many children
+Nullable FKs permit zero parent link" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="525" y="970" width="350" height="110" as="geometry"/></mxCell></root></mxGraphModel></diagram></mxfile>

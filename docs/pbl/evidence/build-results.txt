@@ -1,0 +1,76 @@
+
+> findback@0.1.0 build
+> next build
+
+▲ Next.js 16.5.3 (Turbopack)
+- Environments: .env.local
+✓ Running next.config.ts took 81ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 845ms
+  Running TypeScript ...
+  Finished TypeScript in 695ms ...
+  Collecting page data using 15 workers ...
+  Generating static pages using 15 workers (0/26) ...
+  Generating static pages using 15 workers (6/26)
+  Generating static pages using 15 workers (12/26)
+  Generating static pages using 15 workers (19/26)
+✓ Generating static pages using 15 workers (26/26) in 433ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+├ ƒ /_not-found
+├ ƒ /account/password
+├ ƒ /admin
+├ ƒ /admin/[section]
+├ ƒ /admin/cases/[id]
+├ ƒ /admin/collections
+├ ƒ /admin/preview
+├ ƒ /admin/preview/[section]
+├ ƒ /admin/preview/collections
+├ ƒ /admin/resolution
+├ ƒ /admin/team
+├ ƒ /admin/updates
+├ ƒ /api/cases
+├ ƒ /api/cases/[id]
+├ ƒ /api/collections
+├ ƒ /api/coordination
+├ ƒ /api/photo
+├ ƒ /api/photos/[id]
+├ ƒ /api/removal
+├ ƒ /api/resources
+├ ƒ /api/staff
+├ ƒ /api/staff/access
+├ ƒ /api/workflow
+├ ƒ /auth/accept
+├ ƒ /auth/callback
+├ ƒ /collection-centers
+├ ƒ /dashboard
+├ ƒ /dashboard/cases/[id]
+├ ƒ /dashboard/cases/[id]/edit
+├ ƒ /dashboard/requests
+├ ƒ /help
+├ ƒ /how-it-works
+├ ƒ /login
+├ ƒ /photo-credits
+├ ƒ /privacy
+├ ƒ /removal
+├ ƒ /report
+├ ƒ /reports
+├ ƒ /reports/[id]
+├ ƒ /research
+├ ƒ /reset-password
+├ ƒ /resolved
+├ ƒ /signup
+├ ƒ /staff/login
+├ ƒ /support
+├ ƒ /user
+├ ƒ /user/help
+├ ƒ /user/preview
+└ ƒ /user/updates
+
+
+ƒ Proxy (Middleware)
+
+ƒ  (Dynamic)  server-rendered on demand

@@ -1,5 +1,14 @@
 # FindBack
 
+Live app: https://missing-people-and-lost-items.vercel.app
+
+- [Current deployment and account status](docs/DEPLOYMENT-STATUS.md)
+- [SRS and PBL documentation](docs/pbl/README.md)
+- [Editable 15-slide PowerPoint](output/presentations/FindBack-PBL.pptx)
+- [Editable system design diagrams](docs/design/FindBack-Design.drawio)
+- [Editable UML diagrams](docs/uml/FindBack-UML.drawio)
+- [Downloadable academic package](FindBack-PBL-Submission.zip)
+
 Next.js App Router frontend and backend with Supabase Auth, PostgreSQL row-level permissions and private Storage. White/black/grey responsive design, Pakistani fictional cases, public reporting/search, private case workflows and staff review.
 
 ## Run locally
@@ -8,7 +17,7 @@ Latest portal flow: `/login` and `/signup` open the local user preview; `/staff/
 
 The user preview includes complaint type selection and a non-submitting form, help and case updates. The admin navigation includes the main website, collection network, review desk, verification, new complaints, updates, help, official contacts, recovery steps and hiring requirements/interview time planning. The interview planner is temporary page state.
 
-Migrations `009_user_case_updates.sql` and `010_new_complaint_notifications.sql` are tested locally but are not confirmed applied to the connected Supabase project. Apply each once after 001–008 to enable private handover updates and new-complaint notifications for active owners/admins. Real founder account activation remains a separate setup step.
+Migrations `009_user_case_updates.sql` and `010_new_complaint_notifications.sql` are tested locally but are not confirmed applied to the connected Supabase project. Apply each once after 001–008 to enable private handover updates and new-complaint notifications for active owners/admins. Five founder accounts are active as owners; see docs/DEPLOYMENT-STATUS.md for current hosted validation.
 
 ```powershell
 npm install
@@ -35,7 +44,7 @@ The current signup policy is **email + password with Confirm email OFF**, as exp
 
 The five founders are **Adan, Saman, Rafia, Zarkish and Mairaj**, all Owners. Actual emails/accounts have not been supplied for role activation. Use `FIVE-OWNER-SETUP.md` and `supabase/BOOTSTRAP_FOUNDERS.sql` only after matching the correct registered accounts. Signup never grants staff privileges.
 
-Configure local Site URL and allowed callback/recovery URLs for the hostname in use (`127.0.0.1:3000` or `localhost:3000`). Match `/auth/callback` and `/auth/accept`. Deployment and production URLs remain paused.
+Configure local Site URL and allowed callback/recovery URLs for the hostname in use (`127.0.0.1:3000` or `localhost:3000`). Match `/auth/callback` and `/auth/accept`. The Vercel application is deployed; see docs/DEPLOYMENT-STATUS.md for current links and validation.
 
 Run `npm run check:connection` to verify public schema access. Public seed records are fictional demonstrations without real owners or evidence. Keep them separate from actual reports and outcome statistics.
 
@@ -100,4 +109,4 @@ The optional worker deletes eligible resolved-case files, then scrubs private ca
 - Perform upload malware scanning, operational/privacy review, accessibility review, load testing, production monitoring and restoration testing.
 - Complete the academic SRS, diagrams and actual post-implementation screenshots/test documentation.
 
-Deployment remains paused. No public service, authority partnership, real recovery or complete production readiness is claimed.
+The application is deployed on Vercel. No authority partnership, real recovery or complete production readiness is claimed. See docs/DEPLOYMENT-STATUS.md.

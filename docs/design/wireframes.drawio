@@ -1,0 +1,26 @@
+<mxfile host="app.diagrams.net"><diagram id="wireframes" name="wireframes"><mxGraphModel grid="1" page="1" pageWidth="1400" pageHeight="1100"><root><mxCell id="0"/><mxCell id="1" parent="0"/><mxCell id="title" value="FindBack Reconstructed Screen Wireframes" style="text;html=0;fontSize=25;fontStyle=1;align=left;" vertex="1" parent="1"><mxGeometry x="35" y="25" width="1250" height="50" as="geometry"/></mxCell><mxCell id="login" value="01 Account entry
+
+FindBack header
+Email [____________________]
+Password [_________________]
+[ Open user portal ]
+Preview / real-service notice" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="50" y="150" width="600" height="330" as="geometry"/></mxCell><mxCell id="form" value="02 User complaint
+
+[Missing person] [Lost item]
+[Person found]   [Found item]
+Title / city / area / incident date
+Description and private evidence
+[ Submit for team review ]
+Help center | Case updates" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="750" y="150" width="600" height="330" as="geometry"/></mxCell><mxCell id="admin" value="03 Team review desk
+
+Main | Collection | Review | Verify
+New complaints | Updates | Help
+Type / status / assignment filters
+Reference | City | Status | Review
+Case details / reviewer / decision" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="50" y="640" width="600" height="330" as="geometry"/></mxCell><mxCell id="help" value="04 Help and progress
+
+Hospital | Shelter | Rescue | All
+City [____] Region [____] [Find]
+Source-linked contact cards
+Own case: stage / private messages
+Verified next-step instructions" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="750" y="640" width="600" height="330" as="geometry"/></mxCell></root></mxGraphModel></diagram></mxfile>

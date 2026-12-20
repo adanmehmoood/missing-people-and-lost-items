@@ -1,0 +1,32 @@
+<mxfile host="app.diagrams.net"><diagram id="architecture" name="architecture"><mxGraphModel grid="1" page="1" pageWidth="1350" pageHeight="1000"><root><mxCell id="0"/><mxCell id="1" parent="0"/><mxCell id="title" value="FindBack System Architecture" style="text;html=0;fontSize=25;fontStyle=1;align=left;" vertex="1" parent="1"><mxGeometry x="35" y="25" width="1250" height="50" as="geometry"/></mxCell><mxCell id="edge0" value="HTTP" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=none;labelBackgroundColor=#ffffff;fontSize=11;" edge="1" parent="1" source="browser" target="next"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="edge1" value="session" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=none;labelBackgroundColor=#ffffff;fontSize=11;" edge="1" parent="1" source="next" target="auth"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="edge2" value="authenticated query / RPC" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=none;labelBackgroundColor=#ffffff;fontSize=11;" edge="1" parent="1" source="next" target="db"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="edge3" value="guarded access" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=none;labelBackgroundColor=#ffffff;fontSize=11;" edge="1" parent="1" source="next" target="store"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="edge4" value="localhost preview" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=none;labelBackgroundColor=#ffffff;fontSize=11;" edge="1" parent="1" source="browser" target="preview"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="edge5" value="authorized maintenance" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=none;labelBackgroundColor=#ffffff;fontSize=11;" edge="1" parent="1" source="worker" target="db"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="edge6" value="staff coordination only" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=none;labelBackgroundColor=#ffffff;fontSize=11;" edge="1" parent="1" source="next" target="external"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="browser" value="Browser interface
+
+User complaint / own updates
+Admin workspace / directory
+React and responsive CSS" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="70" y="140" width="330" height="130" as="geometry"/></mxCell><mxCell id="next" value="Next.js application
+
+Server pages and API routes
+Session and input validation
+Role-aware workflow requests" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="510" y="140" width="330" height="130" as="geometry"/></mxCell><mxCell id="auth" value="Supabase Auth
+
+Real account identity and sessions
+Separate from local preview entry" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="950" y="140" width="330" height="130" as="geometry"/></mxCell><mxCell id="db" value="PostgreSQL database
+
+Cases, private evidence metadata
+RLS, guarded SQL functions
+Notifications and audit events" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="510" y="430" width="330" height="130" as="geometry"/></mxCell><mxCell id="store" value="Private Storage
+
+Moderated case photos
+Status / access-checked serving" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="950" y="430" width="330" height="130" as="geometry"/></mxCell><mxCell id="preview" value="Isolated local preview
+
+No real authentication
+No real complaint persistence
+In-memory demonstration actions" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="70" y="430" width="330" height="130" as="geometry"/></mxCell><mxCell id="worker" value="Optional server worker
+
+Generic email / retention cleanup
+Needs configuration and schedule" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="510" y="720" width="330" height="130" as="geometry"/></mxCell><mxCell id="github" value="Public GitHub repository
+
+Source code and diagrams
+No .env.local or private case data" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="70" y="720" width="330" height="130" as="geometry"/></mxCell><mxCell id="external" value="External organizations
+
+Official contacts and referrals
+No live tracking / hospital API" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="950" y="720" width="330" height="130" as="geometry"/></mxCell></root></mxGraphModel></diagram></mxfile>

@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test';
 test('public reports and private account entrance stay separate',async({page})=>{
  await page.goto('/dashboard');await expect(page.getByRole('heading',{name:'User login',exact:true})).toBeVisible();await expect(page.getByText('Ahmed Raza',{exact:true})).toHaveCount(0);
- await page.goto('/signup');await expect(page.getByRole('heading',{name:'Create your user account.'})).toBeVisible();await expect(page.locator('input[name="name"]')).toHaveCount(0);
+ await page.goto('/signup');await expect(page.getByRole('heading',{name:'Open your user portal'})).toBeVisible();await expect(page.locator('input[name="name"]')).toHaveCount(0);
  await page.goto('/staff/login');await expect(page.getByRole('heading',{name:'Staff sign in'})).toBeVisible();await expect(page.getByText('New here? Create an account')).toHaveCount(0);
 });
 test('item suggestions and recovery guidance are available',async({page})=>{

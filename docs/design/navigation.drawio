@@ -1,0 +1,28 @@
+<mxfile host="app.diagrams.net"><diagram id="navigation" name="navigation"><mxGraphModel grid="1" page="1" pageWidth="1350" pageHeight="1120"><root><mxCell id="0"/><mxCell id="1" parent="0"/><mxCell id="title" value="FindBack Navigation Flow" style="text;html=0;fontSize=25;fontStyle=1;align=left;" vertex="1" parent="1"><mxGeometry x="35" y="25" width="1250" height="50" as="geometry"/></mxCell><mxCell id="edge0" value="entry" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=none;labelBackgroundColor=#ffffff;fontSize=11;" edge="1" parent="1" source="userlogin" target="user"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="edge1" value="own case only" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=none;labelBackgroundColor=#ffffff;fontSize=11;" edge="1" parent="1" source="user" target="complaint"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="edge2" value="entry" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=none;labelBackgroundColor=#ffffff;fontSize=11;" edge="1" parent="1" source="stafflogin" target="home"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="edge3" value="review" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=none;labelBackgroundColor=#ffffff;fontSize=11;" edge="1" parent="1" source="home" target="desk"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="edge4" value="collection" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=none;labelBackgroundColor=#ffffff;fontSize=11;" edge="1" parent="1" source="home" target="network"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="edge5" value="services" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=none;labelBackgroundColor=#ffffff;fontSize=11;" edge="1" parent="1" source="home" target="help"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="edge6" value="staffing" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=none;labelBackgroundColor=#ffffff;fontSize=11;" edge="1" parent="1" source="home" target="hiring"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="userlogin" value="User entry /login
+
+Local: any valid email + password
+Real service: authenticated session" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="60" y="140" width="330" height="130" as="geometry"/></mxCell><mxCell id="user" value="User portal
+
+Complaint form: person or item
+Help center and own case updates" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="60" y="400" width="330" height="130" as="geometry"/></mxCell><mxCell id="complaint" value="Complaint workspace
+
+Public / private form fields
+Private messages and progress" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="60" y="690" width="330" height="130" as="geometry"/></mxCell><mxCell id="stafflogin" value="Team entry /staff/login
+
+Separate from user entrance
+No User portal option in team header" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="510" y="140" width="330" height="130" as="geometry"/></mxCell><mxCell id="home" value="Admin main website
+
+After staff entry
+Shared team navigation" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="510" y="400" width="330" height="130" as="geometry"/></mxCell><mxCell id="desk" value="Review and resolution
+
+Review desk / new complaints
+Verification and case updates" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="510" y="690" width="330" height="130" as="geometry"/></mxCell><mxCell id="network" value="Collection network
+
+Agreed centers / intake receipts
+Reviewed matches and safe handover" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="950" y="400" width="330" height="130" as="geometry"/></mxCell><mxCell id="help" value="Help and official contacts
+
+Hospital / shelter / rescue filters
+How we solve cases" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="950" y="690" width="330" height="130" as="geometry"/></mxCell><mxCell id="hiring" value="Team hiring
+
+Requirements / interview time planner
+Protected owner invitation process" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="510" y="960" width="330" height="130" as="geometry"/></mxCell></root></mxGraphModel></diagram></mxfile>

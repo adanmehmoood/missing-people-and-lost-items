@@ -1,0 +1,43 @@
+
+> findback@0.1.0 test
+> node --test tests/*.test.mjs
+
+✔ verified report is created pending, not public (3013.9267ms)
+✔ unassigned moderator cannot read case or private evidence (8.4357ms)
+✔ public cannot read base case table (6.0074ms)
+✔ ordinary owner cannot approve own case (6.7825ms)
+✔ admin assignment allows moderator review (14.1297ms)
+✔ tip goes to reviewer and author, not reporter (11.1915ms)
+✔ missing-person closure requires reviewer stage and admin (16.729ms)
+✔ found-person report cannot be published (5.3339ms)
+✔ found-item claim accepts proof and requires two confirmations (31.3569ms)
+✔ user cannot grant staff privileges or change case state directly (4.0166ms)
+✔ anonymous removal data is not publicly readable or directly writable (5.065ms)
+✔ retention cleanup cannot be called by a normal user (2.6614ms)
+✔ remaining migrations and fictional seed apply and do not duplicate (43.5408ms)
+✔ coordination is admin-written, assigned-reviewer readable, and never public (49.1129ms)
+✔ collection network requires agreed centers and reviewed item matches before user notification (200.1499ms)
+✔ five founders bootstrap atomically as owners, with all-case access and hired-staff control (124.0328ms)
+✔ corrections requeue approval, request threads stay private, and dispute holds block cleanup (110.1718ms)
+✔ private user updates require review, verified reunion or approved ownership, and honor retention (72.6128ms)
+✔ new complaints notify only active owners and admins and keep recipient inboxes private (23.3922ms)
+(node:16696) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/adanm/Desktop/missingpeople/src/lib/help-directory.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\Users\adanm\Desktop\missingpeople\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ official-source directory covers each region without pretending every facility is listed (2.0761ms)
+✔ service and region filters retain national contacts but exclude unrelated local services (0.4916ms)
+(node:22144) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/adanm/Desktop/missingpeople/src/lib/item-matches.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\Users\adanm\Desktop\missingpeople\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ matches only opposite item reports, same city/category and compatible data environment (3.0987ms)
+✔ date boundaries and normalization do not depend on titles or private ownership proof (0.7311ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4015.1484

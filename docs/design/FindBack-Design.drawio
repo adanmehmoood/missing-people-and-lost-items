@@ -1,0 +1,155 @@
+<mxfile host="app.diagrams.net" pages="5"><diagram id="architecture" name="architecture"><mxGraphModel grid="1" page="1" pageWidth="1350" pageHeight="1000"><root><mxCell id="0"/><mxCell id="1" parent="0"/><mxCell id="title" value="FindBack System Architecture" style="text;html=0;fontSize=25;fontStyle=1;align=left;" vertex="1" parent="1"><mxGeometry x="35" y="25" width="1250" height="50" as="geometry"/></mxCell><mxCell id="edge0" value="HTTP" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=none;labelBackgroundColor=#ffffff;fontSize=11;" edge="1" parent="1" source="browser" target="next"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="edge1" value="session" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=none;labelBackgroundColor=#ffffff;fontSize=11;" edge="1" parent="1" source="next" target="auth"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="edge2" value="authenticated query / RPC" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=none;labelBackgroundColor=#ffffff;fontSize=11;" edge="1" parent="1" source="next" target="db"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="edge3" value="guarded access" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=none;labelBackgroundColor=#ffffff;fontSize=11;" edge="1" parent="1" source="next" target="store"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="edge4" value="localhost preview" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=none;labelBackgroundColor=#ffffff;fontSize=11;" edge="1" parent="1" source="browser" target="preview"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="edge5" value="authorized maintenance" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=none;labelBackgroundColor=#ffffff;fontSize=11;" edge="1" parent="1" source="worker" target="db"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="edge6" value="staff coordination only" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=none;labelBackgroundColor=#ffffff;fontSize=11;" edge="1" parent="1" source="next" target="external"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="browser" value="Browser interface
+
+User complaint / own updates
+Admin workspace / directory
+React and responsive CSS" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="70" y="140" width="330" height="130" as="geometry"/></mxCell><mxCell id="next" value="Next.js application
+
+Server pages and API routes
+Session and input validation
+Role-aware workflow requests" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="510" y="140" width="330" height="130" as="geometry"/></mxCell><mxCell id="auth" value="Supabase Auth
+
+Real account identity and sessions
+Separate from local preview entry" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="950" y="140" width="330" height="130" as="geometry"/></mxCell><mxCell id="db" value="PostgreSQL database
+
+Cases, private evidence metadata
+RLS, guarded SQL functions
+Notifications and audit events" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="510" y="430" width="330" height="130" as="geometry"/></mxCell><mxCell id="store" value="Private Storage
+
+Moderated case photos
+Status / access-checked serving" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="950" y="430" width="330" height="130" as="geometry"/></mxCell><mxCell id="preview" value="Isolated local preview
+
+No real authentication
+No real complaint persistence
+In-memory demonstration actions" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="70" y="430" width="330" height="130" as="geometry"/></mxCell><mxCell id="worker" value="Optional server worker
+
+Generic email / retention cleanup
+Needs configuration and schedule" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="510" y="720" width="330" height="130" as="geometry"/></mxCell><mxCell id="github" value="Public GitHub repository
+
+Source code and diagrams
+No .env.local or private case data" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="70" y="720" width="330" height="130" as="geometry"/></mxCell><mxCell id="external" value="External organizations
+
+Official contacts and referrals
+No live tracking / hospital API" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="950" y="720" width="330" height="130" as="geometry"/></mxCell></root></mxGraphModel></diagram><diagram id="er-core" name="er-core"><mxGraphModel grid="1" page="1" pageWidth="1400" pageHeight="1150"><root><mxCell id="0"/><mxCell id="1" parent="0"/><mxCell id="title" value="FindBack Core Entity Relationship Diagram" style="text;html=0;fontSize=25;fontStyle=1;align=left;" vertex="1" parent="1"><mxGeometry x="35" y="25" width="1250" height="50" as="geometry"/></mxCell><mxCell id="edge0" value="1 : 0..1" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=none;labelBackgroundColor=#ffffff;fontSize=11;" edge="1" parent="1" source="users" target="profiles"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="edge1" value="1 : 0..1" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=none;labelBackgroundColor=#ffffff;fontSize=11;" edge="1" parent="1" source="users" target="roles"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="edge2" value="owns: 1 : 0..*" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=none;labelBackgroundColor=#ffffff;fontSize=11;" edge="1" parent="1" source="users" target="cases"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="edge3" value="staff identity → assignment" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=none;labelBackgroundColor=#ffffff;fontSize=11;" edge="1" parent="1" source="roles" target="cases"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="edge4" value="1 : 0..1" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=none;labelBackgroundColor=#ffffff;fontSize=11;" edge="1" parent="1" source="cases" target="private"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="edge5" value="1 : 0..*" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=none;labelBackgroundColor=#ffffff;fontSize=11;" edge="1" parent="1" source="cases" target="requests"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="edge6" value="1 : 0..*" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=none;labelBackgroundColor=#ffffff;fontSize=11;" edge="1" parent="1" source="cases" target="messages"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="edge7" value="1 : 0..*" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=none;labelBackgroundColor=#ffffff;fontSize=11;" edge="1" parent="1" source="cases" target="updates"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="edge8" value="1 : 0..*" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=none;labelBackgroundColor=#ffffff;fontSize=11;" edge="1" parent="1" source="requests" target="threads"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="users" value="auth.users
+
+PK id
+email; email_confirmed_at" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="50" y="130" width="350" height="130" as="geometry"/></mxCell><mxCell id="roles" value="staff_roles
+
+PK/FK user_id → auth.users
+role; active" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="1000" y="130" width="350" height="130" as="geometry"/></mxCell><mxCell id="profiles" value="profiles
+
+PK/FK id → auth.users
+display_name; email_updates" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="525" y="130" width="350" height="130" as="geometry"/></mxCell><mxCell id="cases" value="cases
+
+PK id; UNIQUE reference
+FK owner_id / assigned_to → users
+kind; status; city; retention_hold" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="525" y="410" width="350" height="155" as="geometry"/></mxCell><mxCell id="private" value="case_private
+
+PK/FK case_id → cases
+relationship; details" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="50" y="430" width="350" height="130" as="geometry"/></mxCell><mxCell id="requests" value="requests
+
+PK id; FK case_id → cases
+FK author_id / reviewed_by → users
+kind; status; two confirmations" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="1000" y="410" width="350" height="155" as="geometry"/></mxCell><mxCell id="messages" value="case_messages
+
+PK id; FK case_id → cases
+FK sender_id → users; body" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="50" y="750" width="350" height="130" as="geometry"/></mxCell><mxCell id="updates" value="case_updates
+
+PK id; FK case_id → cases
+FK created_by → users; kind; body" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="525" y="750" width="350" height="130" as="geometry"/></mxCell><mxCell id="threads" value="request_messages
+
+PK id; FK request_id → requests
+FK sender_id → users; body" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="1000" y="750" width="350" height="130" as="geometry"/></mxCell><mxCell id="notes" value="Cardinality and privacy
+
+Each FK child row references one parent
+A parent may have zero or many children
+Nullable FKs permit zero parent link" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="525" y="970" width="350" height="110" as="geometry"/></mxCell></root></mxGraphModel></diagram><diagram id="er-operations" name="er-operations"><mxGraphModel grid="1" page="1" pageWidth="1400" pageHeight="1220"><root><mxCell id="0"/><mxCell id="1" parent="0"/><mxCell id="title" value="FindBack Operations Entity Relationship Diagram" style="text;html=0;fontSize=25;fontStyle=1;align=left;" vertex="1" parent="1"><mxGeometry x="35" y="25" width="1250" height="50" as="geometry"/></mxCell><mxCell id="edge0" value="recipient: 1 : 0..*" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=none;labelBackgroundColor=#ffffff;fontSize=11;" edge="1" parent="1" source="users" target="notifications"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="edge1" value="case: 0..1 : 0..*" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=none;labelBackgroundColor=#ffffff;fontSize=11;" edge="1" parent="1" source="cases" target="notifications"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="edge2" value="two case roles: 1 : 0..*" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=none;labelBackgroundColor=#ffffff;fontSize=11;" edge="1" parent="1" source="cases" target="matches"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="edge3" value="1 : 0..*" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=none;labelBackgroundColor=#ffffff;fontSize=11;" edge="1" parent="1" source="cases" target="deposits"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="edge4" value="1 : 0..*" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=none;labelBackgroundColor=#ffffff;fontSize=11;" edge="1" parent="1" source="centers" target="deposits"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="edge5" value="1 : 0..*" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=none;labelBackgroundColor=#ffffff;fontSize=11;" edge="1" parent="1" source="cases" target="coord"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="edge6" value="0..1 : 0..*" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=none;labelBackgroundColor=#ffffff;fontSize=11;" edge="1" parent="1" source="cases" target="audit"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="users" value="auth.users
+
+PK id
+Account references for creators" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="50" y="130" width="350" height="130" as="geometry"/></mxCell><mxCell id="cases" value="cases
+
+PK id
+kind; status; city; owner_id" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="525" y="130" width="350" height="130" as="geometry"/></mxCell><mxCell id="centers" value="collection_centers
+
+PK id; FK created_by → users
+city; hours; agreement_reference" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="1000" y="130" width="350" height="130" as="geometry"/></mxCell><mxCell id="notifications" value="notifications
+
+PK id; FK user_id → users
+Nullable FK case_id → cases
+body; read_at; created_at" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="50" y="440" width="350" height="155" as="geometry"/></mxCell><mxCell id="matches" value="item_matches
+
+PK id
+FK lost_case / found_case → cases
+status; reviewed_by" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="525" y="440" width="350" height="155" as="geometry"/></mxCell><mxCell id="deposits" value="item_deposits
+
+PK id
+FK case_id → cases
+FK center_id → collection_centers
+receipt; received_by" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="1000" y="440" width="350" height="155" as="geometry"/></mxCell><mxCell id="audit" value="audit_log
+
+PK id; FK actor_id → users
+Nullable FK case_id → cases
+action; note; timestamp" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="50" y="770" width="350" height="155" as="geometry"/></mxCell><mxCell id="coord" value="case_coordination
+
+PK id; FK case_id → cases
+FK created_by → users
+organization; channel; consent" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="525" y="770" width="350" height="155" as="geometry"/></mxCell><mxCell id="directory" value="directory / research entries
+
+Each has PK id and publication state
+Directory: contacts / coverage / source
+Research: period / scope / limitations" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="1000" y="770" width="350" height="155" as="geometry"/></mxCell><mxCell id="removal" value="removal_requests
+
+PK id; textual case reference
+safe_contact; reason; status
+No public access / automatic FK match" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="525" y="1030" width="350" height="130" as="geometry"/></mxCell></root></mxGraphModel></diagram><diagram id="navigation" name="navigation"><mxGraphModel grid="1" page="1" pageWidth="1350" pageHeight="1120"><root><mxCell id="0"/><mxCell id="1" parent="0"/><mxCell id="title" value="FindBack Navigation Flow" style="text;html=0;fontSize=25;fontStyle=1;align=left;" vertex="1" parent="1"><mxGeometry x="35" y="25" width="1250" height="50" as="geometry"/></mxCell><mxCell id="edge0" value="entry" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=none;labelBackgroundColor=#ffffff;fontSize=11;" edge="1" parent="1" source="userlogin" target="user"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="edge1" value="own case only" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=none;labelBackgroundColor=#ffffff;fontSize=11;" edge="1" parent="1" source="user" target="complaint"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="edge2" value="entry" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=none;labelBackgroundColor=#ffffff;fontSize=11;" edge="1" parent="1" source="stafflogin" target="home"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="edge3" value="review" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=none;labelBackgroundColor=#ffffff;fontSize=11;" edge="1" parent="1" source="home" target="desk"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="edge4" value="collection" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=none;labelBackgroundColor=#ffffff;fontSize=11;" edge="1" parent="1" source="home" target="network"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="edge5" value="services" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=none;labelBackgroundColor=#ffffff;fontSize=11;" edge="1" parent="1" source="home" target="help"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="edge6" value="staffing" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=none;labelBackgroundColor=#ffffff;fontSize=11;" edge="1" parent="1" source="home" target="hiring"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="userlogin" value="User entry /login
+
+Local: any valid email + password
+Real service: authenticated session" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="60" y="140" width="330" height="130" as="geometry"/></mxCell><mxCell id="user" value="User portal
+
+Complaint form: person or item
+Help center and own case updates" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="60" y="400" width="330" height="130" as="geometry"/></mxCell><mxCell id="complaint" value="Complaint workspace
+
+Public / private form fields
+Private messages and progress" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="60" y="690" width="330" height="130" as="geometry"/></mxCell><mxCell id="stafflogin" value="Team entry /staff/login
+
+Separate from user entrance
+No User portal option in team header" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="510" y="140" width="330" height="130" as="geometry"/></mxCell><mxCell id="home" value="Admin main website
+
+After staff entry
+Shared team navigation" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="510" y="400" width="330" height="130" as="geometry"/></mxCell><mxCell id="desk" value="Review and resolution
+
+Review desk / new complaints
+Verification and case updates" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="510" y="690" width="330" height="130" as="geometry"/></mxCell><mxCell id="network" value="Collection network
+
+Agreed centers / intake receipts
+Reviewed matches and safe handover" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="950" y="400" width="330" height="130" as="geometry"/></mxCell><mxCell id="help" value="Help and official contacts
+
+Hospital / shelter / rescue filters
+How we solve cases" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="950" y="690" width="330" height="130" as="geometry"/></mxCell><mxCell id="hiring" value="Team hiring
+
+Requirements / interview time planner
+Protected owner invitation process" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="510" y="960" width="330" height="130" as="geometry"/></mxCell></root></mxGraphModel></diagram><diagram id="wireframes" name="wireframes"><mxGraphModel grid="1" page="1" pageWidth="1400" pageHeight="1100"><root><mxCell id="0"/><mxCell id="1" parent="0"/><mxCell id="title" value="FindBack Reconstructed Screen Wireframes" style="text;html=0;fontSize=25;fontStyle=1;align=left;" vertex="1" parent="1"><mxGeometry x="35" y="25" width="1250" height="50" as="geometry"/></mxCell><mxCell id="login" value="01 Account entry
+
+FindBack header
+Email [____________________]
+Password [_________________]
+[ Open user portal ]
+Preview / real-service notice" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="50" y="150" width="600" height="330" as="geometry"/></mxCell><mxCell id="form" value="02 User complaint
+
+[Missing person] [Lost item]
+[Person found]   [Found item]
+Title / city / area / incident date
+Description and private evidence
+[ Submit for team review ]
+Help center | Case updates" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="750" y="150" width="600" height="330" as="geometry"/></mxCell><mxCell id="admin" value="03 Team review desk
+
+Main | Collection | Review | Verify
+New complaints | Updates | Help
+Type / status / assignment filters
+Reference | City | Status | Review
+Case details / reviewer / decision" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="50" y="640" width="600" height="330" as="geometry"/></mxCell><mxCell id="help" value="04 Help and progress
+
+Hospital | Shelter | Rescue | All
+City [____] Region [____] [Find]
+Source-linked contact cards
+Own case: stage / private messages
+Verified next-step instructions" style="rounded=0;whiteSpace=wrap;html=0;align=left;verticalAlign=top;spacing=14;fontSize=14;fillColor=#fafafa;strokeColor=#444444;" vertex="1" parent="1"><mxGeometry x="750" y="640" width="600" height="330" as="geometry"/></mxCell></root></mxGraphModel></diagram></mxfile>
