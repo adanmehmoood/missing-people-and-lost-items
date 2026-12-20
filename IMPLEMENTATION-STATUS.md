@@ -1,33 +1,37 @@
 # FindBack implementation status
 
-## Verified locally
+## Connected and verified
 
-- Next.js 16 App Router frontend and backend build completes successfully.
-- TypeScript checks pass.
-- 13 embedded PostgreSQL tests pass, covering migrations, seed idempotency, permissions, private tips, approval rules and dual handover confirmation.
-- 18 browser tests pass across desktop and mobile viewports in labeled demo mode.
-- The supplied Supabase project URL and publishable key are configured locally in ignored `.env.local`.
-- Supabase API and `public.public_cases` are reachable; the latest read-only query succeeded after schema setup.
+- Next.js 16 App Router frontend/backend builds and TypeScript checks pass.
+- Supabase URL and public key are configured in ignored `.env.local`.
+- The normal local server uses Supabase; the separate read-only preview is explicitly labeled and disables writes.
+- Email/password signup needs no confirmation email after the user changed the hosted Confirm email setting to OFF. A read-only settings check confirmed signup and email provider enabled, confirmation disabled. The signup UI opens the complaint portal only when a real session is returned.
+- Hosted database migrations 001–008 are now present. Updates 005–008 were applied in the SQL Editor with a successful transaction result. Public views are reachable; anonymous access to private tables/functions remains denied.
+- 21 embedded PostgreSQL/logic tests pass. Thirty read-only preview browser checks pass. Four session-flow checks are skipped in preview and passed separately on desktop/mobile with mocked provider responses against the connected local runtime.
 
-## Required next step
+## Implemented workflows
 
-The initial schema is now reachable. Do not rerun the fresh-project setup over the existing installation.
+- Two main entry links: `/user` combines the complaint form, own complaints and updates on one page; `/admin` is the main authorized workspace with missing people, lost/found items, search, help, research, collection/matching and team section links. The existing visual overview remains available. Legacy `/report` links redirect into the complaint form on `/user`. Shared main navigation does not change database or administrative permissions.
+- Users see only their own private cases, messages and updates. Found-person reports remain private; public listings are team-approved minimum fields.
+- Five-owner model for Adan, Saman, Rafia, Zarkish and Mairaj. Named assignment identifies a responsible reviewer. Hired admins have all-case access; moderators only assigned cases. Owner invitations and hired-staff activation/revocation are separate from public signup.
+- Paginated/filterable staff case queue, private evidence, review decisions, priority/dispute holds, report correction/resubmission and withdrawal.
+- Private tip/claim/support conversations for the author and team. Report ownership does not reveal another user's private tip thread.
+- Collection center activation after agreement, private intake receipts, rule-based item suggestions and team-reviewed dashboard notifications.
+- Missing-person recovery verification and admin closure; item handover requires both parties' confirmations.
+- Existing 90-day retention scrub honors holds and cascades through new private conversations, receipts and match records. Scheduling remains pending.
+- Official-source help directory with 35 contacts, geographic filters, source dates and explicit coverage/telephone-verification limits. Listings do not imply partnerships.
+- Public report sharing is link-only; local/preview reports are not shared as real public cases.
 
-Configure Auth callback URLs, create a verified test account and promote the intended owner. The actual owner email is still needed. Hosted authentication/storage and multi-account workflows are not yet verified.
+## Visual implementation
 
-## Latest visual revision
+Black/white/grey with restrained red accents. Missing-person-first public pages retain lost/found item galleries. Preview portraits are AI-generated illustrations restricted to `is_demo` records; real cases use approved uploaded images. User screenshots/maps remain design references, not live tracking or face identification.
 
-- Missing-person-first presentation with black/graphite backgrounds, white type and restrained red accents.
-- 14 preview missing-person records; homepage shows 12 case cards. Repeated fictional/demo badges were replaced by one clear data/preview notice.
-- All seven supplied images are embedded as local reference assets; screenshots and illustrations are not presented as live maps, face matches or actual case evidence.
-- Product galleries were restored at the user's latest request, alongside the missing-person-first caseboard. Lost/found item cards and photo categories remain available.
-- Reports now default to all sections, grouped into Missing People, Lost Items and Found Items. Visible tabs preserve city/query filters; photo categories explicitly search items rather than defaulting to missing people. Homepage has separate lost/found sections and section jump links.
-- Missing-person preview cards use a locally saved AI-generated portrait atlas. The atlas is restricted to records marked `is_demo`; real cases use approved uploads. Generation prompt and provenance are in `output/imagegen/PROMPT.md`.
-- Public help, research, login, reporting, support, user and staff pages received the visual update.
-- Ten page layouts and their photos were checked at desktop/mobile widths without horizontal overflow.
+## Still required
 
-## Integrations pending configuration
+- Actual founder emails and accounts, followed by protected owner-role bootstrap. No owners were promoted by this task.
+- Hosted multi-account testing of real signup, case submission, staff review, storage, private threads and handover. Mocked browser sessions and embedded PostgreSQL do not replace this.
+- Server-only invitation/photo credentials, CAPTCHA for anonymous removal, optional mail provider, scheduled maintenance, backups and monitoring.
+- Real organization agreements and physical collection operations. No partner centers or recoveries have been invented.
+- Complete Urdu translation, source rechecks, remaining academic SRS/diagrams/screenshots/test documentation and production-readiness work.
 
-Server-only credentials for invitations/moderated photos, Turnstile for account-free removal requests, optional update-email provider and a maintenance schedule. These are explicitly disabled or marked unavailable until configured. Detailed remaining scope is listed in README.md.
-
-No deployment or real recovery claim has been made.
+Deployment remains paused. Never rerun SETUP.sql or the already-applied UPGRADE_EXISTING.sql against the current project. Add future changes as new migrations.

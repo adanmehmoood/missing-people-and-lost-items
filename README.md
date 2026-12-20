@@ -4,6 +4,12 @@ Next.js App Router frontend and backend with Supabase Auth, PostgreSQL row-level
 
 ## Run locally
 
+Latest portal flow: `/login` and `/signup` open the local user preview; `/staff/login` opens the local admin preview, landing on `/admin/preview/home`. In development on localhost, any valid email and non-empty password work, including old `?mode=live` links. These entries do not create accounts, save complaints or unlock private Supabase records. Production retains real authentication and staff permissions.
+
+The user preview includes complaint type selection and a non-submitting form, help and case updates. The admin navigation includes the main website, collection network, review desk, verification, new complaints, updates, help, official contacts, recovery steps and hiring requirements/interview time planning. The interview planner is temporary page state.
+
+Migrations `009_user_case_updates.sql` and `010_new_complaint_notifications.sql` are tested locally but are not confirmed applied to the connected Supabase project. Apply each once after 001–008 to enable private handover updates and new-complaint notifications for active owners/admins. Real founder account activation remains a separate setup step.
+
 ```powershell
 npm install
 npm run dev
@@ -19,26 +25,19 @@ npm run demo
 
 Demo mode never saves reports or impersonates a staff session. The original standalone prototype remains in `prototype.html`.
 
-## Supabase setup — required next step
+## Supabase setup
 
-The supplied publishable key can access permitted application data but cannot execute schema migrations. Never share a database password or server secret in chat.
+The connected project already has migrations 001–008. Do not rerun `supabase/SETUP.sql` or the already-applied `UPGRADE_EXISTING.sql` there. Those scripts are for a fresh database or the documented earlier schema respectively. Add future changes as new numbered migrations.
 
-1. In the supplied Supabase project, open **SQL Editor → New query**.
-2. Copy the full contents of [`supabase/SETUP.sql`](supabase/SETUP.sql) and click **Run** once. It creates the schema, permission policies, private buckets and 20 fictional sample cases in one transaction. Use a fresh project; do not rerun over an existing installation. Do not run the individual migrations as well.
-3. Enable email confirmation in Auth settings. Set **Site URL** to `http://localhost:3000` and allow redirects to `http://localhost:3000/auth/callback` and `http://localhost:3000/auth/accept`. Configure production URLs only when deployment is authorized.
-4. Sign up through `/login` and verify your email.
-5. In SQL Editor, promote your own verified account (replace the email):
+For a new project only, run `supabase/SETUP.sql` once. Keep credentials in `.env.local`, never Git or browser code. The public key cannot execute migrations or manage authentication settings.
 
-```sql
-insert into public.staff_roles(user_id, role)
-select id, 'owner' from auth.users where email = 'YOUR-VERIFIED-EMAIL'
-on conflict(user_id) do update set role='owner', active=true;
-```
+The current signup policy is **email + password with Confirm email OFF**, as explicitly selected by the user. Supabase returns a session immediately for new accounts; this does not establish ownership of the email address. Password recovery and staff invitation acceptance use separate email flows. See `EMAIL-PASSWORD-SIGNUP.md`.
 
-6. In Auth password settings, set a suitable minimum length (the UI uses 12 characters), configure recovery/confirmation templates and SMTP limits. Verify both email callback flows with a real test account.
-7. Run `npm run check:connection` to confirm the schema is reachable.
+The five founders are **Adan, Saman, Rafia, Zarkish and Mairaj**, all Owners. Actual emails/accounts have not been supplied for role activation. Use `FIVE-OWNER-SETUP.md` and `supabase/BOOTSTRAP_FOUNDERS.sql` only after matching the correct registered accounts. Signup never grants staff privileges.
 
-Seed cases have no real owner or evidence. They demonstrate public listings and simulated resolved/private cases; create separate verified test accounts to exercise actual claims, assignments and private messages. All names are fictional, including Ahmed Raza, Ayesha Noor, Zainab Fatima, Bilal Hussain, Maryam Ali and Usman Shah.
+Configure local Site URL and allowed callback/recovery URLs for the hostname in use (`127.0.0.1:3000` or `localhost:3000`). Match `/auth/callback` and `/auth/accept`. Deployment and production URLs remain paused.
+
+Run `npm run check:connection` to verify public schema access. Public seed records are fictional demonstrations without real owners or evidence. Keep them separate from actual reports and outcome statistics.
 
 ## Optional server-only integrations
 
@@ -52,7 +51,7 @@ Restart the dev server after changing environment variables.
 
 ## Implemented workflows
 
-- Cookie-based signup/login, verified-email submissions, password recovery and invite acceptance.
+- Cookie-based email/password signup/login, signed-in submissions, password recovery and invite acceptance.
 - Public approved-case search; always-private found-person reports.
 - Pending submissions through validated Next.js APIs and controlled SQL functions.
 - Private reporter/team messages, evidence uploads (5 MB), owner-only case workspaces and assigned-moderator permissions.
@@ -64,6 +63,8 @@ Restart the dev server after changing environment variables.
 - Admin directory/research publishing, change audit, optional case-email preference and dashboard notifications.
 - Moderated case photo re-encoding without metadata; private bucket served through a status-checked, no-store route. Resolved/hidden reports stop serving photos.
 - Owner-only staff invitations. Public signup never grants a role.
+
+See `FOLLOWUP-UPDATE.md` and `IMPLEMENTATION-STATUS.md` for current scope and verification.
 
 ## Checks
 
@@ -94,8 +95,8 @@ The optional worker deletes eligible resolved-case files, then scrubs private ca
 - Complete Urdu translation of detailed forms, dashboards, validation and messages; primary navigation/homepage RTL is implemented.
 - Configure CAPTCHA, staff server credentials, actual email delivery, maintenance schedules and backup/deletion procedures.
 - Complete individual center verification, comparable 2022–2026 Pakistan data research and chart reconciliation. Starter statistics are attributed research previews, not a complete national dataset.
-- Extend reviewer availability/training metadata, explicit safety-request resolution controls, staff revocation UI, priority editing, assignment inactivity reminders and 30-day follow-up notification scheduling. Current UI surfaces overdue cases but does not run these scheduled processes.
-- Finish full report correction/resubmission, withdrawal, dispute/hold controls and request-specific messaging for claimants/tipsters; the current team-message workspace is for case owners and assigned staff.
+- Extend reviewer availability/training metadata, explicit safety-request resolution controls, assignment inactivity reminders and 30-day follow-up notification scheduling. Current UI surfaces overdue cases but does not run these scheduled processes.
+- Verify the new report correction/resubmission, withdrawal, dispute holds and request-specific private conversations with real hosted accounts. These are implemented in migration 008.
 - Perform upload malware scanning, operational/privacy review, accessibility review, load testing, production monitoring and restoration testing.
 - Complete the academic SRS, diagrams and actual post-implementation screenshots/test documentation.
 

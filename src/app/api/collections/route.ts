@@ -1,0 +1,11 @@
+import {NextResponse} from 'next/server';import {z} from 'zod';import {configured,demoMode} from '@/lib/config';import {supabase} from '@/lib/supabase/server';
+const schema=z.discriminatedUnion('action',[
+ z.object({action:z.literal('center'),name:z.string().trim().min(3).max(150),city:z.string().trim().min(2).max(80),address:z.string().trim().min(10).max(400),phone:z.string().trim().min(3).max(40),hours:z.string().trim().min(3).max(150),agreement_reference:z.string().trim().min(5).max(300),agreement_confirmed:z.literal('yes')}),
+ z.object({action:z.literal('deposit'),case_id:z.uuid(),center_id:z.uuid(),receipt:z.string().trim().min(3).max(150),received_by:z.string().trim().min(3).max(150),received_confirmed:z.literal('yes')}),
+ z.object({action:z.literal('match'),match_id:z.uuid(),decision:z.enum(['notify','reject'])}),z.object({action:z.literal('pause'),center_id:z.uuid()})]);
+export async function POST(request:Request){if(!configured||demoMode)return NextResponse.json({error:'Collection actions are disabled in preview.'},{status:503});try{const p=schema.parse(await request.json()),db=await supabase();const {data:{user}}=await db.auth.getUser();if(!user?.email_confirmed_at)return NextResponse.json({error:'Verified staff sign-in required.'},{status:401});const {data:role}=await db.rpc('my_role');if(!['owner','admin'].includes(role))return NextResponse.json({error:'Admin access required.'},{status:403});let error;
+ if(p.action==='center'){const {action,agreement_confirmed,...fields}=p;({error}=await db.from('collection_centers').insert({...fields,created_by:user.id}));}
+ else if(p.action==='deposit')({error}=await db.rpc('record_item_deposit',{cid:p.case_id,center:p.center_id,receipt_ref:p.receipt,receiver:p.received_by}));
+ else if(p.action==='match')({error}=await db.rpc('review_item_match',{mid:p.match_id,accept:p.decision==='notify'}));
+ else {const result=await db.from('collection_centers').update({active:false}).eq('id',p.center_id).select('id');error=result.error||(!result.data?.length?{message:'Center not found'}:null);}
+ if(error)return NextResponse.json({error:'Not saved. Check migration 006, center/case eligibility and existing records.'},{status:400});return NextResponse.json({ok:true});}catch{return NextResponse.json({error:'Check required fields and confirmations.'},{status:400})}}

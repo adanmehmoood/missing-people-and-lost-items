@@ -1,0 +1,5 @@
+import {NextResponse} from 'next/server';import {z} from 'zod';import {supabase} from '@/lib/supabase/server';import {configured,demoMode} from '@/lib/config';import {reportSchema} from '@/lib/validation';
+export async function PATCH(request:Request,{params}:{params:Promise<{id:string}>}){
+ if(!configured||demoMode)return NextResponse.json({error:'Editing is disabled in preview.'},{status:503});
+ try{const {id}=await params;if(!z.uuid().safeParse(id).success)throw Error();const payload=reportSchema.parse(await request.json());const db=await supabase();const {data:{user}}=await db.auth.getUser();if(!user?.email_confirmed_at)return NextResponse.json({error:'Sign in to edit your complaint.'},{status:401});const {error}=await db.rpc('revise_case',{cid:id,payload});if(error)return NextResponse.json({error:'Could not update this complaint. Check ownership, required fields and migration 008.'},{status:400});return NextResponse.json({id});}catch{return NextResponse.json({error:'Check all required report fields.'},{status:400})}
+}

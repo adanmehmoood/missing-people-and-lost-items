@@ -1,0 +1,5 @@
+import {readFile,writeFile} from 'node:fs/promises';
+const files=['005_coordination.sql','006_collection_network.sql','007_team_management.sql','008_case_followup.sql'];
+let output=`-- FindBack upgrade for an existing project with migrations 001-004 only.\n-- Does not create accounts, assign owners, seed people or contact organizations.\nbegin;\ndo $guard$ begin\n if to_regclass('public.case_coordination') is not null or to_regclass('public.collection_centers') is not null or to_regclass('public.request_messages') is not null then raise exception 'Some updates already exist. Apply only missing numbered migrations, not this combined upgrade.';end if;\nend $guard$;\n`;
+for(const file of files)output+='\n-- '+file+'\n'+(await readFile('supabase/migrations/'+file,'utf8')).replace(/^begin;\s*$/gmi,'').replace(/^commit;\s*$/gmi,'');
+output+='\ncommit;\n';await writeFile('supabase/UPGRADE_EXISTING.sql',output);console.log('Built atomic existing-project upgrade: 005–008, no seeds or account changes.');
