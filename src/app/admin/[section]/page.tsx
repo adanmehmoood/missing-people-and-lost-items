@@ -1,6 +1,6 @@
 import {notFound,redirect} from 'next/navigation';
 import {currentUser,role} from '@/lib/data';
-import Home from '@/app/page';
+import Home from '@/components/main-website';
 import Research from '@/app/research/page';
 import {OwnerDashboard} from '@/components/owner-dashboard';
 import Help from '@/app/help/page';

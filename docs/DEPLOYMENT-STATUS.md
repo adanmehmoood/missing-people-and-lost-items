@@ -1,6 +1,10 @@
 # Current deployment status
 
 - Live application: https://missing-people-and-lost-items.vercel.app
+- The homepage now shows only User Portal and Staff Portal choices, followed by
+  their separate sign-in pages. It does not query or display case galleries.
+- The previous full website overview remains inside the authenticated team
+  workspace at `/admin/overview`.
 - Staff entrance: https://missing-people-and-lost-items.vercel.app/staff/login
 - Team dashboard: `/admin/home`; collection network: `/admin/collections`.
 - User entrance: `/login` or `/signup`; own complaints, help, updates and verification stay in the user portal.
@@ -19,6 +23,8 @@
 Production build, TypeScript and 23 database/logic tests passed for the collection
 fix. Live review, help, research, verification, team and collection sections were
 opened. These checks do not certify every hosted workflow or production readiness.
+The subsequent portal-choice change passed 8 targeted desktop/mobile browser
+checks covering both destinations, Urdu/RTL, staff navigation and user separation.
 
 Staff email invitations still require a server-only Supabase key in Vercel.
 The interview planner does not persist candidate records or send appointments.

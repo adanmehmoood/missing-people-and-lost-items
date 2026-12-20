@@ -1,6 +1,6 @@
 import {notFound} from 'next/navigation';
 import {localPreviewAllowed} from '@/lib/local-preview';
-import Home from '@/app/page';
+import Home from '@/components/main-website';
 import Help from '@/app/help/page';
 import {RecoveryNetwork} from '@/components/recovery-network';
 import {HiringPlan} from '@/components/hiring-plan';
