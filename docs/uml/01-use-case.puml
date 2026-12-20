@@ -1,0 +1,29 @@
+@startuml
+left to right direction
+actor "Registered User" as User
+actor "Assigned Reviewer" as Reviewer
+actor "Owner / Admin" as Admin
+rectangle FindBack {
+usecase "Sign up / Sign in" as Login
+usecase "File person / item complaint" as Report
+usecase "View own updates / messages" as Updates
+usecase "Browse help / official contacts" as Help
+usecase "Verify reports / leads / claims" as Verify
+usecase "Coordinate safe recovery / handover" as Recovery
+usecase "Assign cases / manage centers" as Assign
+usecase "Select / invite staff; plan interviews" as Hire
+usecase "Approve person closure / appeals" as Close
+}
+User -- Login
+User -- Report
+User -- Updates
+User -- Help
+Reviewer -- Verify
+Reviewer -- Recovery
+Reviewer -- Updates
+Admin -- Verify
+Admin -- Recovery
+Admin -- Assign
+Admin -- Hire
+Admin -- Close
+@enduml

@@ -1,0 +1,23 @@
+@startuml
+start
+:User signs in and submits complaint;
+:Validate and save Pending case;
+:Notify active Owners / Admins;
+:Admin assigns reviewer;
+:Reviewer checks details and requests corrections as needed;
+if (Person complaint?) then (yes)
+:Check safeguarding and private sightings;
+:Coordinate authorized police / hospital / shelter referrals;
+:Reviewer verifies safe recovery and consent;
+:Authorized admin approves closure;
+else (item)
+:Compare possible matches and verify ownership claim;
+:Arrange agreed collection / safe handover;
+:Send private collection instructions;
+:Finder AND claimant confirm receipt;
+:Resolve item case;
+endif
+:Remove public personal details;
+:Retain private records for 90 days unless held;
+stop
+@enduml

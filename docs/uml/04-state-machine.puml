@@ -1,0 +1,19 @@
+@startuml
+[*] --> Pending : submit
+Pending --> ChangesRequested : correction needed
+ChangesRequested --> Pending : reporter resubmits
+Pending --> Rejected : reject
+Pending --> Published : approve eligible report
+Pending --> RecoveryReview : private recovery evidence
+Published --> Hidden : safety review
+Hidden --> Published : approve visibility
+Published --> RecoveryReview : recovery evidence
+RecoveryReview --> Resolved : person: authorized admin verifies closure
+Published --> Resolved : item: approved claim + dual handover
+Pending --> Withdrawn : reporter withdraws
+Published --> Withdrawn : reporter withdraws
+Resolved --> Pending : admin approves reopen request
+Resolved --> PersonalDetailsPurged : 90 days elapsed and no retention hold
+note right of Published : Found-person reports never enter Published.
+note bottom of Resolved : Public personal details are removed at closure.
+@enduml

@@ -1,0 +1,79 @@
+@startuml
+class User {
++id: UUID
++email: String
++signIn()
++submitComplaint()
+}
+class StaffRole {
++role: Owner|Admin|Moderator
++active: Boolean
++assignCase()
++inviteStaff()
+}
+class Case {
++id: UUID
++reference: String
++kind: CaseKind
++status: CaseStatus
++city: String
++submit()
++review()
++resolve()
+}
+class CasePrivate {
++relationship: String
++details: String
+}
+class Request {
++kind: Tip|Claim|Appeal|Reopen
++status: String
++finderConfirmed: Boolean
++claimantConfirmed: Boolean
++review()
++confirmHandover()
+}
+class CaseMessage {
++body: String
++sendMessage()
+}
+class CaseUpdate {
++kind: String
++body: String
++sendUpdate()
+}
+class Notification {
++recipientId: UUID
++body: String
++readAt: DateTime
+}
+class CollectionCenter {
++city: String
++hours: String
++agreementReference: String
+}
+class ItemMatch {
++status: String
++verifyMatch()
+}
+class ItemIntake {
++receiptReference: String
++recordReceipt()
+}
+User "1" -- "0..1" StaffRole
+User "1" -- "0..*" Case : owns
+StaffRole "0..1" -- "0..*" Case : assigned reviewer
+Case "1" *-- "1" CasePrivate
+Case "1" -- "0..*" Request
+Case "1" -- "0..*" CaseMessage
+Case "1" -- "0..*" CaseUpdate
+Case "0..1" -- "0..*" Notification
+User "1" -- "0..*" Notification : receives
+Case "1" -- "0..*" ItemMatch : lost / found
+Case "1" -- "0..*" ItemIntake
+CollectionCenter "1" -- "0..*" ItemIntake
+note bottom of Case
+Domain operations map to application services / SQL functions.
+This is a design model, not literal TypeScript classes.
+end note
+@enduml
