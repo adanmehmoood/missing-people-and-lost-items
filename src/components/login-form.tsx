@@ -2,7 +2,7 @@
 import {useState,type FormEvent} from 'react';
 import Link from 'next/link';
 import {browserSupabase} from '@/lib/supabase/browser';
-export function LoginForm({connected,initialSignup=false,staff=false}:{connected:boolean;initialSignup?:boolean;staff?:boolean}){
+export function LoginForm({connected,initialSignup=false,staff=false,staffDestination='/admin/home'}:{connected:boolean;initialSignup?:boolean;staff?:boolean;staffDestination?:'/admin/home'|'/admin/collections'}){
  const [busy,setBusy]=useState(false),[message,setMessage]=useState('');const signup=initialSignup;
  async function submit(e:FormEvent<HTMLFormElement>){
   e.preventDefault();if(!connected)return;setBusy(true);setMessage('');
@@ -12,8 +12,8 @@ export function LoginForm({connected,initialSignup=false,staff=false}:{connected
    const {data,error}=signup?await db.auth.signUp({email,password}):await db.auth.signInWithPassword({email,password});
    if(error){setMessage(error.code==='invalid_credentials'?'Email or password is incorrect. Use the account you registered with, or choose “Forgot your password?”.':error.code==='email_not_confirmed'?'Sign-in is not active for this account yet. Please contact FindBack support.':error.message);return;}
    if(data.session){
-    if(staff){const {data:staffRole,error:roleError}=await db.rpc('my_role');if(roleError){setMessage('Your password was accepted, but staff permissions could not be checked. Please retry.');return;}if(!['owner','admin','moderator'].includes(staffRole)){setMessage('Your password was accepted, but staff access is not activated for this account. Contact a FindBack owner.');return;}}
-    location.assign(staff?'/admin/home':'/user');return;
+    if(staff){const {data:staffRole,error:roleError}=await db.rpc('my_role');if(roleError){setMessage('Your password was accepted, but staff permissions could not be checked. Please retry.');return;}const allowed=staffDestination==='/admin/collections'?['owner','admin']:['owner','admin','moderator'];if(!allowed.includes(staffRole)){setMessage(staffDestination==='/admin/collections'?'Collection network requires an owner or admin account. Use your superadmin email and password.':'Your password was accepted, but staff access is not activated for this account. Contact a FindBack owner.');return;}}
+    location.assign(staff?staffDestination:'/user');return;
    }
    // Never treat a signup response without a real session as successful sign-in.
    setMessage('Sign-in is not active for this account yet. Please contact FindBack support.');
